@@ -1,0 +1,263 @@
+---
+import { solucoes } from '../data/solucoes';
+import Icon from './ui/Icon.astro';
+
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+if (!accessKey) {
+  console.warn(
+    '[ContatoForm] PUBLIC_WEB3FORMS_KEY não definida: o formulário será exibido, mas não enviará.',
+  );
+}
+
+const servicos = [...solucoes.map((s) => s.titulo), 'Outro'];
+
+const input =
+  'mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-ink-950 placeholder:text-zinc-500 focus:border-brand-700 focus:ring-2 focus:ring-brand-700/30 focus:outline-none aria-[invalid=true]:border-brand-700';
+const label = 'block text-sm font-semibold text-ink-900';
+const erro = 'mt-1 text-sm font-medium text-brand-700';
+---
+
+<form
+  id="form-contato"
+  class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8"
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  novalidate
+  data-access-key={accessKey}
+>
+  <input type="hidden" name="access_key" value={accessKey} />
+  <input type="hidden" name="subject" value="Nova solicitação de cotação — site Bardini Log" />
+  <input type="hidden" name="from_name" value="Site Bardini Log" />
+  <!-- Honeypot do Web3Forms: humanos não veem nem preenchem este campo -->
+  <input
+    type="checkbox"
+    name="botcheck"
+    class="hidden"
+    style="display:none"
+    tabindex="-1"
+    autocomplete="off"
+  />
+
+  <p class="mb-6 text-sm text-zinc-600">
+    Campos com{' '}
+    <span aria-hidden="true" class="text-brand-700">
+      *
+    </span>
+    <span class="sr-only">asterisco</span> são obrigatórios.
+  </p>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="nome" class={label}>
+        Nome{' '}
+        <span aria-hidden="true" class="text-brand-700">
+          *
+        </span>
+      </label>
+      <input
+        id="nome"
+        name="nome"
+        type="text"
+        autocomplete="name"
+        required
+        minlength="2"
+        maxlength="100"
+        aria-describedby="nome-erro"
+        class={input}
+      />
+      <p id="nome-erro" class={erro} data-erro hidden></p>
+    </div>
+
+    <div>
+      <label for="empresa" class={label}>
+        Empresa
+      </label>
+      <input
+        id="empresa"
+        name="empresa"
+        type="text"
+        autocomplete="organization"
+        maxlength="120"
+        class={input}
+      />
+    </div>
+
+    <div>
+      <label for="email" class={label}>
+        E-mail{' '}
+        <span aria-hidden="true" class="text-brand-700">
+          *
+        </span>
+      </label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        inputmode="email"
+        required
+        maxlength="160"
+        aria-describedby="email-erro"
+        class={input}
+      />
+      <p id="email-erro" class={erro} data-erro hidden></p>
+    </div>
+
+    <div>
+      <label for="telefone" class={label}>
+        Telefone / WhatsApp{' '}
+        <span aria-hidden="true" class="text-brand-700">
+          *
+        </span>
+      </label>
+      <input
+        id="telefone"
+        name="telefone"
+        type="tel"
+        autocomplete="tel-national"
+        inputmode="numeric"
+        required
+        placeholder="(00) 00000-0000"
+        maxlength="15"
+        aria-describedby="telefone-erro"
+        data-mascara-telefone
+        class={input}
+      />
+      <p id="telefone-erro" class={erro} data-erro hidden></p>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for="servico" class={label}>
+        Tipo de serviço{' '}
+        <span aria-hidden="true" class="text-brand-700">
+          *
+        </span>
+      </label>
+      <select id="servico" name="servico" required aria-describedby="servico-erro" class={input}>
+        <option value="">Selecione…</option>
+        {servicos.map((s) => (
+          <option value={s}>{s}</option>
+        ))}
+      </select>
+      <p id="servico-erro" class={erro} data-erro hidden></p>
+    </div>
+
+    <div>
+      <label for="origem" class={label}>
+        Origem{' '}
+        <span aria-hidden="true" class="text-brand-700">
+          *
+        </span>
+      </label>
+      <input
+        id="origem"
+        name="origem"
+        type="text"
+        required
+        maxlength="120"
+        placeholder="Cidade/UF de coleta"
+        aria-describedby="origem-erro"
+        class={input}
+      />
+      <p id="origem-erro" class={erro} data-erro hidden></p>
+    </div>
+
+    <div>
+      <label for="destino" class={label}>
+        Destino{' '}
+        <span aria-hidden="true" class="text-brand-700">
+          *
+        </span>
+      </label>
+      <input
+        id="destino"
+        name="destino"
+        type="text"
+        required
+        maxlength="120"
+        placeholder="Cidade/UF de entrega"
+        aria-describedby="destino-erro"
+        class={input}
+      />
+      <p id="destino-erro" class={erro} data-erro hidden></p>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for="mensagem" class={label}>
+        Mensagem
+      </label>
+      <textarea
+        id="mensagem"
+        name="mensagem"
+        rows="4"
+        maxlength="2000"
+        placeholder="Tipo de carga, peso/volume aproximado, prazo desejado…"
+        class={input}
+      ></textarea>
+    </div>
+
+    <div class="sm:col-span-2">
+      <div class="flex items-start gap-3">
+        <input
+          id="consentimento"
+          name="consentimento_lgpd"
+          type="checkbox"
+          value="Sim, li e concordo com a Política de Privacidade"
+          required
+          aria-describedby="consentimento-erro"
+          class="mt-1 size-5 shrink-0 rounded border-zinc-400 accent-brand-700"
+        />
+        <!-- prettier-ignore -->
+        <label for="consentimento" class="text-sm text-zinc-700">
+          Li e concordo com a
+          <a href="/privacidade" target="_blank" class="font-semibold text-brand-700 underline underline-offset-2">Política de Privacidade<span class="sr-only"> (abre em nova aba)</span></a>
+          e autorizo o uso dos meus dados para responder a esta solicitação.
+          <span aria-hidden="true" class="text-brand-700">*</span>
+        </label>
+      </div>
+      <p id="consentimento-erro" class={erro} data-erro hidden></p>
+    </div>
+
+    <div class="sm:col-span-2">
+      <!-- hCaptcha via Web3Forms: o script só é carregado quando a pessoa interage com o formulário -->
+      <div class="h-captcha min-h-[78px]" data-captcha="true"></div>
+      <p id="captcha-erro" class={erro} data-erro hidden></p>
+    </div>
+  </div>
+
+  <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+    <button
+      type="submit"
+      class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-700 px-6 py-3.5 font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-400 disabled:cursor-wait disabled:opacity-70"
+      data-enviar
+    >
+      <span data-enviar-icone hidden>
+        <Icon name="loader" size={20} class="animate-spin" />
+      </span>
+      <span data-enviar-texto>Enviar solicitação</span>
+    </button>
+  </div>
+
+  <div role="status" aria-live="polite" class="mt-6 empty:hidden" data-status></div>
+</form>
+
+<template id="tpl-sucesso">
+  <div class="flex items-start gap-3 rounded-lg border border-green-700/30 bg-green-50 p-4 text-green-900">
+    <Icon name="circle-check" size={22} class="mt-0.5 shrink-0" />
+    <p>
+      <strong>Solicitação enviada!</strong> Recebemos seus dados e retornaremos em breve.
+    </p>
+  </div>
+</template>
+<template id="tpl-erro">
+  <div class="flex items-start gap-3 rounded-lg border border-brand-700/30 bg-brand-50 p-4 text-brand-900">
+    <Icon name="circle-x" size={22} class="mt-0.5 shrink-0" />
+    <p data-mensagem></p>
+  </div>
+</template>
+
+<script>
+  import { iniciarFormularioContato } from '../lib/formulario-contato';
+
+  iniciarFormularioContato();
+</script>

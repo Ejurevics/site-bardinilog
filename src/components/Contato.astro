@@ -1,0 +1,105 @@
+---
+import { empresa, pendente } from '../data/empresa';
+import { linkWhatsApp } from '../lib/whatsapp';
+import ContatoForm from './ContatoForm.astro';
+import BrandIcon from './ui/BrandIcon.astro';
+import Icon from './ui/Icon.astro';
+import SectionHeading from './ui/SectionHeading.astro';
+
+const { endereco, telefone, whatsapp } = empresa;
+const enderecoTexto = `${endereco.logradouro} – ${endereco.bairro}, ${endereco.cidade}/${endereco.uf} – CEP ${endereco.cep}`;
+const link = 'font-semibold text-ink-950 underline-offset-4 hover:text-brand-700 hover:underline';
+---
+
+<section id="contato" aria-labelledby="contato-titulo" class="bg-surface py-20 sm:py-24">
+  <div class="container-site">
+    <SectionHeading
+      id="contato-titulo"
+      sobretitulo="Contato"
+      titulo="Solicite sua cotação"
+      descricao="Conte o que precisa transportar e retornamos com uma proposta. Prefere conversar? Chame no WhatsApp."
+    />
+
+    <div class="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+      <ContatoForm />
+
+      <aside aria-labelledby="contato-dados" class="space-y-6">
+        <div class="rounded-2xl bg-ink-950 p-6 text-white sm:p-8">
+          <h3 id="contato-dados" class="heading-display text-2xl">
+            Fale com a gente
+          </h3>
+          <ul class="mt-6 space-y-5 text-zinc-200">
+            <li class="flex gap-3">
+              <BrandIcon name="whatsapp" size={22} class="mt-0.5 shrink-0 text-brand-400" />
+              <div>
+                <p class="text-sm text-zinc-400">WhatsApp</p>
+                {pendente(whatsapp.exibicao) ? (
+                  <p>{whatsapp.exibicao}</p>
+                ) : (
+                  <a
+                    href={linkWhatsApp()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-semibold text-white hover:underline"
+                  >
+                    {whatsapp.exibicao}
+                    <span class="sr-only"> (abre em nova aba)</span>
+                  </a>
+                )}
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <Icon name="phone" size={22} class="mt-0.5 shrink-0 text-brand-400" />
+              <div>
+                <p class="text-sm text-zinc-400">Telefone</p>
+                {pendente(telefone.e164) ? (
+                  <p>{telefone.exibicao}</p>
+                ) : (
+                  <a href={`tel:${telefone.e164}`} class="font-semibold text-white hover:underline">
+                    {telefone.exibicao}
+                  </a>
+                )}
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <Icon name="mail" size={22} class="mt-0.5 shrink-0 text-brand-400" />
+              <div>
+                <p class="text-sm text-zinc-400">E-mail</p>
+                {pendente(empresa.email) ? (
+                  <p>{empresa.email}</p>
+                ) : (
+                  <a
+                    href={`mailto:${empresa.email}`}
+                    class="font-semibold break-all text-white hover:underline"
+                  >
+                    {empresa.email}
+                  </a>
+                )}
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <Icon name="map-pin" size={22} class="mt-0.5 shrink-0 text-brand-400" />
+              <div>
+                <p class="text-sm text-zinc-400">Endereço</p>
+                <address class="not-italic">{enderecoTexto}</address>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <Icon name="clock" size={22} class="mt-0.5 shrink-0 text-brand-400" />
+              <div>
+                <p class="text-sm text-zinc-400">Atendimento</p>
+                <p>{empresa.horarioAtendimento}</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- prettier-ignore -->
+        <p class="text-sm text-zinc-600">
+          Seus dados são usados apenas para responder à sua solicitação. Saiba mais na
+          <a href="/privacidade" class={link}>Política de Privacidade</a>.
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
