@@ -1,0 +1,113 @@
+---
+import { diferenciais } from '../data/diferenciais';
+import { empresa } from '../data/empresa';
+import { ctaCotacao } from '../data/navegacao';
+import { linkWhatsApp } from '../lib/whatsapp';
+import BrandIcon from './ui/BrandIcon.astro';
+import Button from './ui/Button.astro';
+import Icon from './ui/Icon.astro';
+
+const destaques = diferenciais.slice(0, 3);
+---
+
+<section
+  aria-labelledby="hero-titulo"
+  class="relative isolate overflow-hidden bg-ink-950 text-white"
+>
+  <!-- Fundo decorativo: brilho vermelho e faixas diagonais da identidade visual -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_40%,rgba(211,18,27,0.28),transparent_60%)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:22px_22px]"></div>
+    <div class="absolute -top-10 -right-24 h-40 w-[28rem] rotate-[-35deg] bg-linear-to-r from-brand-800 to-brand-500 opacity-35 lg:opacity-80"></div>
+    <div class="absolute -bottom-16 -left-28 h-32 w-[24rem] rotate-[-35deg] bg-linear-to-r from-brand-500 to-brand-800 opacity-35 lg:opacity-70"></div>
+  </div>
+
+  <div class="container-site grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:py-28">
+    <div>
+      <p class="mb-4 text-sm font-semibold tracking-[0.25em] text-brand-400 uppercase">
+        {empresa.assinatura}
+      </p>
+      <h1 id="hero-titulo" class="heading-display text-4xl leading-tight sm:text-5xl lg:text-6xl">
+        Soluções logísticas pensadas
+        <span class="text-brand-400">para o seu negócio.</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg text-zinc-300">
+        Entregas expressas, transporte dedicado, coletas e rotas empresariais com agilidade,
+        responsabilidade e comunicação transparente do início ao fim.
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Button href={ctaCotacao.href} tamanho="lg">
+          {ctaCotacao.rotulo}
+          <Icon name="arrow-right" size={20} />
+        </Button>
+        <Button
+          href={linkWhatsApp()}
+          variante="secundario"
+          tamanho="lg"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Falar no WhatsApp (abre em nova aba)"
+        >
+          <BrandIcon name="whatsapp" size={20} />
+          Falar no WhatsApp
+        </Button>
+      </div>
+
+      <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-zinc-200">
+        {destaques.map((d) => (
+          <li class="flex items-center gap-2">
+            <Icon name="check" size={18} class="text-brand-400" />
+            {d.titulo}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Ilustração de rota (decorativa) -->
+    <div aria-hidden="true" class="relative hidden lg:block">
+      <div class="relative rounded-2xl border border-white/10 bg-ink-900/80 p-6 shadow-2xl shadow-brand-900/40">
+        <svg viewBox="0 0 400 300" class="h-auto w-full" fill="none">
+          <defs>
+            <pattern id="grade" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" stroke="rgba(255,255,255,0.05)"></path>
+            </pattern>
+            <filter id="brilho" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="4"></feGaussianBlur>
+            </filter>
+          </defs>
+          <rect width="400" height="300" fill="url(#grade)"></rect>
+          <path
+            d="M40 250 C 110 230, 120 150, 190 160 S 290 90, 360 50"
+            stroke="#d3121b"
+            stroke-width="6"
+            filter="url(#brilho)"
+            opacity="0.7"
+          ></path>
+          <path
+            d="M40 250 C 110 230, 120 150, 190 160 S 290 90, 360 50"
+            stroke="#ff4d55"
+            stroke-width="3"
+            stroke-dasharray="10 8"
+          ></path>
+          {[
+            [40, 250],
+            [190, 160],
+            [360, 50],
+          ].map(([x, y]) => (
+            <g transform={`translate(${x} ${y})`}>
+              <circle r="16" fill="#d3121b" opacity="0.25" />
+              <circle r="8" fill="#ff4d55" />
+              <circle r="3" fill="#fff" />
+            </g>
+          ))}
+        </svg>
+        <p class="heading-display mt-4 text-2xl">
+          Movendo negócios.
+          <br />
+          <span class="text-brand-400">Conectando destinos.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
