@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Variante = 'primario' | 'secundario' | 'whatsapp' | 'fantasma';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  variante?: Variante;
+  tamanho?: 'md' | 'lg';
+}
+
+const { href, variante = 'primario', tamanho = 'md', class: className, ...rest } = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors focus-visible:outline-3 focus-visible:outline-offset-2';
+const tamanhos = { md: 'px-5 py-2.5 text-sm', lg: 'px-6 py-3.5 text-base' };
+const variantes: Record<Variante, string> = {
+  primario: 'bg-brand-700 text-white hover:bg-brand-800 focus-visible:outline-brand-400',
+  secundario:
+    'border-2 border-white/80 text-white hover:bg-white hover:text-ink-950 focus-visible:outline-white',
+  whatsapp: 'bg-whatsapp text-white hover:bg-whatsapp-dark focus-visible:outline-whatsapp',
+  fantasma:
+    'border-2 border-brand-700 text-brand-700 hover:bg-brand-700 hover:text-white focus-visible:outline-brand-700',
+};
+---
+
+<a href={href} class:list={[base, tamanhos[tamanho], variantes[variante], className]} {...rest}>
+  <slot />
+</a>

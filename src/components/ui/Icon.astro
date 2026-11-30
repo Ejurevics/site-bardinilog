@@ -1,0 +1,33 @@
+---
+import { icons, type IconName } from './icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+  /** Se informado, o ícone é anunciado por leitores de tela; senão fica aria-hidden. */
+  label?: string;
+  strokeWidth?: number;
+}
+
+const { name, size = 24, class: className, label, strokeWidth = 2 } = Astro.props;
+const Component = icons[name];
+---
+
+{label ? (
+  <Component
+    size={size}
+    class={className}
+    stroke-width={strokeWidth}
+    aria-label={label}
+    role="img"
+  />
+) : (
+  <Component
+    size={size}
+    class={className}
+    stroke-width={strokeWidth}
+    aria-hidden="true"
+    focusable="false"
+  />
+)}

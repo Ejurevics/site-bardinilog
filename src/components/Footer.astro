@@ -1,0 +1,85 @@
+---
+import { empresa, pendente } from '../data/empresa';
+import { linksLegais, navegacao } from '../data/navegacao';
+import Logo from './Logo.astro';
+import BrandIcon, { type BrandName } from './ui/BrandIcon.astro';
+
+const ano = new Date().getFullYear();
+const redes = empresa.redes.filter((r) => !pendente(r.url));
+const iconeRede: Partial<Record<string, BrandName>> = {
+  Instagram: 'instagram',
+  Facebook: 'facebook',
+  YouTube: 'youtube',
+  TikTok: 'tiktok',
+};
+const { endereco } = empresa;
+const enderecoTexto = `${endereco.logradouro} – ${endereco.bairro}, ${endereco.cidade}/${endereco.uf} – CEP ${endereco.cep}`;
+---
+
+<footer class="bg-ink-950 pb-24 text-zinc-300 sm:pb-10">
+  <div class="h-1 bg-linear-to-r from-brand-800 via-brand-600 to-brand-800"></div>
+  <div class="container-site grid gap-10 py-12 md:grid-cols-3">
+    <div>
+      <Logo altura={44} class="h-11 w-auto" />
+      <p class="mt-4 max-w-xs text-sm">{empresa.slogan}</p>
+      {redes.length > 0 && (
+        <ul class="mt-6 flex gap-3" aria-label="Redes sociais">
+          {redes.map((rede) => {
+            const icone = iconeRede[rede.nome];
+            return (
+              <li>
+                <a
+                  href={rede.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${rede.nome} da ${empresa.nome} (abre em nova aba)`}
+                  class="inline-flex size-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-brand-700"
+                >
+                  {icone ? <BrandIcon name={icone} size={20} /> : rede.nome.slice(0, 2)}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+
+    <nav aria-label="Rodapé">
+      <h2 class="text-sm font-semibold tracking-wider text-white uppercase">Navegação</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {[...navegacao, ...linksLegais].map((item) => (
+          <li>
+            <a href={item.href} class="inline-block py-1 hover:text-white hover:underline">
+              {item.rotulo}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="text-sm font-semibold tracking-wider text-white uppercase">Empresa</h2>
+      <dl class="mt-4 space-y-2 text-sm">
+        <div>
+          <dt class="inline font-medium text-zinc-100">Razão social:</dt>
+          <dd class="inline">{empresa.razaoSocial}</dd>
+        </div>
+        <div>
+          <dt class="inline font-medium text-zinc-100">CNPJ:</dt>
+          <dd class="inline">{empresa.cnpj}</dd>
+        </div>
+        <div>
+          <dt class="inline font-medium text-zinc-100">Endereço:</dt>
+          <dd class="inline">{enderecoTexto}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <p class="container-site py-6 text-xs text-zinc-400">
+      © {ano}
+      {empresa.nome}. Todos os direitos reservados.
+    </p>
+  </div>
+</footer>

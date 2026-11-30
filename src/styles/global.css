@@ -29,6 +29,10 @@
 
   --color-surface: #f6f6f7;
 
+  /* Verde do WhatsApp escurecido para texto branco passar AA (~5.4:1) */
+  --color-whatsapp: #107a37;
+  --color-whatsapp-dark: #0c5f2a;
+
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Montserrat Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 }
