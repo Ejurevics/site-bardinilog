@@ -27,9 +27,9 @@ import Icon from './ui/Icon.astro';
     </nav>
 
     <div class="flex items-center gap-2">
-      <Button href={ctaCotacao.href} class="hidden sm:inline-flex">
-        {ctaCotacao.rotulo}
-      </Button>
+      <div class="hidden sm:block">
+        <Button href={ctaCotacao.href}>{ctaCotacao.rotulo}</Button>
+      </div>
 
       <button
         type="button"

@@ -1,9 +1,16 @@
 ---
+import AreaAtuacao from '../components/AreaAtuacao.astro';
+import Diferenciais from '../components/Diferenciais.astro';
+import Frota from '../components/Frota.astro';
+import Hero from '../components/Hero.astro';
+import Solucoes from '../components/Solucoes.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout>
-  <section class="container-site py-24">
-    <h1 class="heading-display text-4xl">Bardini Log</h1>
-  </section>
+  <Hero />
+  <Solucoes />
+  <Frota />
+  <Diferenciais />
+  <AreaAtuacao />
 </BaseLayout>

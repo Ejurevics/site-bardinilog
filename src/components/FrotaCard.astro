@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import type { Veiculo } from '../data/frota';
+import Icon from './ui/Icon.astro';
+
+interface Props {
+  veiculo: Veiculo;
+}
+
+const { veiculo } = Astro.props;
+---
+
+<article class="flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
+  <Image
+    src={veiculo.foto}
+    alt={veiculo.fotoAlt}
+    width={600}
+    height={400}
+    widths={[400, 600, 900]}
+    sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+    format="webp"
+    loading="lazy"
+    class="aspect-[3/2] w-full object-cover"
+  />
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="text-xl font-bold text-ink-950">{veiculo.tipo}</h3>
+    <dl class="mt-4 grid grid-cols-2 gap-3">
+      <div class="rounded-lg bg-surface p-3">
+        <dt class="flex items-center gap-1.5 text-xs font-medium text-zinc-600 uppercase">
+          <Icon name="weight" size={14} /> Capacidade
+        </dt>
+        <dd class="mt-1 font-semibold text-ink-950">{veiculo.capacidadeKg} kg</dd>
+      </div>
+      <div class="rounded-lg bg-surface p-3">
+        <dt class="flex items-center gap-1.5 text-xs font-medium text-zinc-600 uppercase">
+          <Icon name="package" size={14} /> Volume
+        </dt>
+        <dd class="mt-1 font-semibold text-ink-950">{veiculo.capacidadeM3} m³</dd>
+      </div>
+    </dl>
+    <p class="mt-4 text-sm text-zinc-600">
+      <span class="font-semibold text-ink-900">Indicado para:</span>
+      {veiculo.usoIndicado}
+    </p>
+  </div>
+</article>

@@ -1,0 +1,29 @@
+---
+import { solucoes } from '../data/solucoes';
+import Icon from './ui/Icon.astro';
+import SectionHeading from './ui/SectionHeading.astro';
+---
+
+<section id="solucoes" aria-labelledby="solucoes-titulo" class="bg-white py-20 sm:py-24">
+  <div class="container-site">
+    <SectionHeading
+      id="solucoes-titulo"
+      sobretitulo="Soluções"
+      titulo="O transporte certo para cada demanda"
+      descricao="Da entrega urgente à rota recorrente, cuidamos da sua carga com o mesmo compromisso."
+    />
+
+    <ul class="flex flex-wrap justify-center gap-6">
+      {solucoes.map((s) => (
+        <li class="group relative w-full overflow-hidden sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+          <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-brand-600 transition-transform group-hover:scale-x-100" />
+          <span class="inline-flex size-12 -skew-x-6 items-center justify-center rounded-lg bg-linear-to-br from-brand-600 to-brand-800 text-white">
+            <Icon name={s.icone} size={24} class="skew-x-6" />
+          </span>
+          <h3 class="mt-5 text-lg font-bold text-ink-950">{s.titulo}</h3>
+          <p class="mt-2 text-zinc-600">{s.descricao}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

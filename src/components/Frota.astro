@@ -1,0 +1,24 @@
+---
+import { frota } from '../data/frota';
+import FrotaCard from './FrotaCard.astro';
+import SectionHeading from './ui/SectionHeading.astro';
+---
+
+<section id="frota" aria-labelledby="frota-titulo" class="bg-surface py-20 sm:py-24">
+  <div class="container-site">
+    <SectionHeading
+      id="frota-titulo"
+      sobretitulo="Frota"
+      titulo="Veículos prontos para a sua operação"
+      descricao="Frota ágil para entregas urbanas e regionais. Precisa de um veículo maior? Fazemos a intermediação com parceiros de confiança."
+    />
+
+    <ul class="flex flex-wrap justify-center gap-6">
+      {frota.map((veiculo) => (
+        <li class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+          <FrotaCard veiculo={veiculo} />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

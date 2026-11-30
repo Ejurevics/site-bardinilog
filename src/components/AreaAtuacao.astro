@@ -1,0 +1,42 @@
+---
+import { atuacao } from '../data/atuacao';
+import Icon from './ui/Icon.astro';
+import SectionHeading from './ui/SectionHeading.astro';
+---
+
+<section id="atuacao" aria-labelledby="atuacao-titulo" class="bg-white py-20 sm:py-24">
+  <div class="container-site">
+    <SectionHeading
+      id="atuacao-titulo"
+      sobretitulo="Área de atuação"
+      titulo="Onde a Bardini Log está presente"
+      descricao={atuacao.resumo}
+    />
+
+    <ul class="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2">
+      {atuacao.regioes.map((r) => (
+        <li class="rounded-2xl border border-zinc-200 p-6">
+          <h3 class="flex items-center gap-2 text-lg font-bold text-ink-950">
+            <Icon name="map-pin" size={20} class="text-brand-700" />
+            {r.nome}
+          </h3>
+          <ul class="mt-4 flex flex-wrap gap-2" aria-label={`Estados atendidos em ${r.nome}`}>
+            {r.estados.map((uf) => (
+              <li class="rounded-md bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-800">
+                {uf}
+              </li>
+            ))}
+          </ul>
+          {r.detalhe && <p class="mt-4 text-sm text-zinc-600">{r.detalhe}</p>}
+        </li>
+      ))}
+    </ul>
+
+    <p class="mt-8 text-center text-zinc-600">
+      {atuacao.observacao}
+      <a href="#contato" class="font-semibold text-brand-700 underline underline-offset-4">
+        Consultar rota
+      </a>
+    </p>
+  </div>
+</section>
