@@ -1,0 +1,35 @@
+---
+interface Props {
+  id: string;
+  sobretitulo?: string;
+  titulo: string;
+  descricao?: string;
+  tema?: 'claro' | 'escuro';
+  alinhamento?: 'centro' | 'esquerda';
+}
+
+const { id, sobretitulo, titulo, descricao, tema = 'claro', alinhamento = 'centro' } = Astro.props;
+const escuro = tema === 'escuro';
+---
+
+<header class:list={['mb-10 max-w-3xl', alinhamento === 'centro' && 'mx-auto text-center']}>
+  {sobretitulo && (
+    <p
+      class:list={[
+        'mb-2 text-sm font-semibold tracking-widest uppercase',
+        escuro ? 'text-brand-400' : 'text-brand-700',
+      ]}
+    >
+      {sobretitulo}
+    </p>
+  )}
+  <h2
+    id={id}
+    class:list={['heading-display text-3xl sm:text-4xl', escuro ? 'text-white' : 'text-ink-950']}
+  >
+    {titulo}
+  </h2>
+  {descricao && (
+    <p class:list={['mt-4 text-lg', escuro ? 'text-zinc-300' : 'text-zinc-600']}>{descricao}</p>
+  )}
+</header>

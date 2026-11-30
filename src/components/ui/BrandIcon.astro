@@ -1,0 +1,36 @@
+---
+/** Ícones de marcas (WhatsApp, redes sociais) a partir do pacote simple-icons, renderizados no build. */
+import { siFacebook, siInstagram, siTiktok, siWhatsapp, siYoutube } from 'simple-icons';
+
+const marcas = {
+  whatsapp: siWhatsapp,
+  instagram: siInstagram,
+  facebook: siFacebook,
+  youtube: siYoutube,
+  tiktok: siTiktok,
+} as const;
+
+export type BrandName = keyof typeof marcas;
+
+interface Props {
+  name: BrandName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 24, class: className } = Astro.props;
+const icone = marcas[name];
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill="currentColor"
+  class={className}
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={icone.path}></path>
+</svg>
