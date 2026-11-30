@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import logoHorizontal from '../assets/logo-horizontal.png';
+import { empresa } from '../data/empresa';
+
+interface Props {
+  class?: string;
+  /** Altura de exibição em px */
+  altura?: number;
+  eager?: boolean;
+}
+
+const { class: className, altura = 40, eager = false } = Astro.props;
+const largura = Math.round((logoHorizontal.width / logoHorizontal.height) * altura);
+---
+
+<Image
+  src={logoHorizontal}
+  alt={`${empresa.nome} — ${empresa.assinatura}`}
+  width={largura}
+  height={altura}
+  densities={[1, 2]}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+  class={className}
+/>
