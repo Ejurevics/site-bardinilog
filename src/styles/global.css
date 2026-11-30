@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/montserrat/wght-italic.css';
+
+/*
+ * Tokens de design da Bardini Log.
+ * Paleta extraída da identidade visual (vermelho + preto).
+ * Regras de contraste (WCAG AA):
+ * - brand-700 com texto branco: ~7:1 (botões, links em fundo claro)
+ * - brand-400 sobre ink-950: ~6:1 (texto vermelho em fundo escuro)
+ * - brand-600 sobre fundo escuro só em texto grande (>= 24px) ou decoração
+ */
+@theme {
+  --color-brand-50: #fff1f1;
+  --color-brand-100: #ffdfe0;
+  --color-brand-300: #ff7a80;
+  --color-brand-400: #ff4d55;
+  --color-brand-500: #e3141d;
+  --color-brand-600: #d3121b;
+  --color-brand-700: #b80f17;
+  --color-brand-800: #8f0b12;
+  --color-brand-900: #5c070b;
+
+  --color-ink-950: #0b0b0c;
+  --color-ink-900: #141416;
+  --color-ink-800: #1f1f23;
+  --color-ink-700: #2c2c31;
+  --color-ink-600: #45454c;
+
+  --color-surface: #f6f6f7;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Montserrat Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Compensa o header fixo ao navegar por âncoras */
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink-900 antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-brand-400;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Títulos no estilo da marca: Montserrat itálico, peso alto */
+@utility heading-display {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+@utility container-site {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
