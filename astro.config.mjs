@@ -14,6 +14,33 @@ export default defineConfig({
   build: {
     format: 'file',
   },
+  // CSP via <meta> com hashes dos scripts/estilos do Astro. Terceiros liberados só
+  // para o formulário: Web3Forms (envio + script do captcha) e hCaptcha.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        "connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com",
+        'frame-src https://hcaptcha.com https://*.hcaptcha.com',
+        "form-action 'self' https://api.web3forms.com",
+        "base-uri 'self'",
+        "object-src 'none'",
+      ],
+      scriptDirective: {
+        resources: [
+          "'self'",
+          'https://web3forms.com',
+          'https://hcaptcha.com',
+          'https://*.hcaptcha.com',
+        ],
+      },
+      styleDirective: {
+        resources: ["'self'", 'https://hcaptcha.com', 'https://*.hcaptcha.com'],
+      },
+    },
+  },
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
