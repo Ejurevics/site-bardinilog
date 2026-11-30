@@ -70,9 +70,13 @@ automaticamente os campos pendentes.
 
 - **Fotos da frota:** coloque o arquivo em `src/assets/frota/` e importe em `src/data/frota.ts`.
   O Astro gera WebP responsivo com lazy loading.
-- **Logo:** o logo atual (`src/assets/logo-*.png`) é provisório, recortado das artes em
-  `Identidade Visual/`. Substitua pelos arquivos oficiais (SVG ou PNG transparente) quando
-  disponíveis.
+- **Logo:**
+  - `src/assets/logo-avatar.png`: logo oficial (`Identidade Visual/Logo Bardini Log.png`,
+    avatar circular com fundo), usado como logo da empresa no JSON-LD.
+  - `src/assets/logo-horizontal.png`: versão horizontal com fundo transparente usada no header e
+    no footer. É um recorte das artes; troque por um SVG/PNG transparente vetorizado quando
+    houver.
+  - Favicons em `public/` gerados a partir do "B" do logo.
 - **Imagem de compartilhamento (OG):** `src/assets/og-default.jpg` (1200×630).
 
 ## Testes e qualidade
@@ -121,7 +125,7 @@ public/         robots.txt, _headers, favicons
 Em desenvolvimento. Pendências:
 
 - Dados reais da empresa (`[PREENCHER]`): CNPJ, contatos, endereço, números, área de atuação
-- Logo oficial e fotos reais da frota
+- Logo vetorizado (SVG ou PNG transparente) para o header e fotos reais da frota
 - Access key do Web3Forms
 - Revisão jurídica de `src/content/lgpd.md` e `src/content/privacidade.md`
 
