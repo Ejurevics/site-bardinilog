@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bardinilog.com.br/sitemap-index.xml
+Sitemap: https://bardini.log.br/sitemap-index.xml

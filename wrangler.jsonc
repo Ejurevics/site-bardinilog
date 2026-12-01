@@ -10,7 +10,7 @@
     // Usa dist/404.html com status 404 para rotas inexistentes
     "not_found_handling": "404-page",
   },
-  // Domínio próprio: depois que bardinilog.com.br estiver no Cloudflare, descomente
+  // Domínio próprio: depois que bardini.log.br estiver ativo no Cloudflare, descomente
   // (e redirecione www → raiz numa Redirect Rule do painel):
-  // "routes": [{ "pattern": "bardinilog.com.br", "custom_domain": true }],
+  // "routes": [{ "pattern": "bardini.log.br", "custom_domain": true }],
 }
