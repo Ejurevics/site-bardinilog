@@ -28,7 +28,7 @@ export const empresa = {
   razaoSocial: PREENCHER,
   cnpj: PREENCHER,
 
-  site: 'https://bardinilog.com.br',
+  site: 'https://bardini.log.br',
 
   telefone: {
     /** Como aparece no site, ex.: (11) 3333-4444 */
