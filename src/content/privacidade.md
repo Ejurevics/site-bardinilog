@@ -18,7 +18,7 @@ O controlador dos dados pessoais tratados por meio deste site é:
 - **Razão social:** [PREENCHER]
 - **CNPJ:** [PREENCHER]
 - **Endereço:** [PREENCHER]
-- **E-mail de contato:** [PREENCHER]
+- **E-mail de contato:** bardinilogsolucoeslogisticas@gmail.com
 
 ## 2. Quais dados coletamos
 
