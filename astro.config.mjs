@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://bardinilog.com.br',
+  site: 'https://bardini.log.br',
   output: 'static',
   trailingSlash: 'never',
   // Astro 7 usa regras de espaço do JSX por padrão ('jsx'), que removem espaços entre

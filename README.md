@@ -98,8 +98,8 @@ Configuração única no painel do Cloudflare (**Workers & Pages → Create → 
 1. Conecte este repositório e escolha a branch de produção `main`.
 2. Comando de build: `npm run build` · Comando de deploy: `npx wrangler deploy`.
 3. Em **Build variables**, adicione `PUBLIC_WEB3FORMS_KEY`.
-4. Quando o domínio estiver no Cloudflare, descomente `routes` em `wrangler.jsonc` (ou adicione o
-   domínio em **Settings → Domains & Routes**) e crie uma Redirect Rule `www` → raiz.
+4. O domínio (`bardini.log.br` e `www`) é ligado por `routes` em `wrangler.jsonc`; a zona precisa estar ativa
+   na mesma conta do Cloudflare. No painel, uma Redirect Rule leva `www` → raiz.
 
 O comportamento das rotas (`/lgpd` sem `.html`, página 404 com status 404 e cabeçalhos) foi
 validado localmente com `wrangler dev`. TODO: validar o primeiro deploy real.

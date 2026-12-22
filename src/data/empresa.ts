@@ -28,23 +28,23 @@ export const empresa = {
   razaoSocial: PREENCHER,
   cnpj: PREENCHER,
 
-  site: 'https://bardinilog.com.br',
+  site: 'https://bardini.log.br',
 
   telefone: {
     /** Como aparece no site, ex.: (11) 3333-4444 */
-    exibicao: PREENCHER,
+    exibicao: '(11) 96947-3371',
     /** Formato E.164 para links tel:, ex.: +551133334444 */
-    e164: PREENCHER,
+    e164: '+5511969473371',
   },
 
   whatsapp: {
     /** Só dígitos: 55 + DDD + número, ex.: 5511999998888 */
-    numero: '55DDDNUMERO',
-    exibicao: PREENCHER,
+    numero: '5511969473371',
+    exibicao: '(11) 96947-3371',
     mensagemPadrao: 'Olá! Vim pelo site e gostaria de uma cotação.',
   },
 
-  email: PREENCHER,
+  email: 'bardinilogsolucoeslogisticas@gmail.com',
 
   endereco: {
     logradouro: PREENCHER,
